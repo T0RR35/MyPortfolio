@@ -1,24 +1,24 @@
 import ProfileHeader from "@/components/ProfileHeader";
-import { GraduationCap, Link2, Award, LanguagesIcon } from "lucide-react"
-import "./Profile.css"
+import { GraduationCap, Link2, Award, LanguagesIcon, Activity, Github } from "lucide-react";
+import "./Profile.css";
 import { useProfile } from "@/data/profile";
 import SkillsGlobe from "../components/SkillsGlobe";
 import { globeSkills } from "@/data/globeSkills";
 import type { ProfileEntity } from "@/types/ProfileData";
-import SpotifyWidgets from "@/components/SpotifyWidgets";
-import ChessWidgets from "@/components/ChessWidgets";
+import WakatimeStatsWidget from "@/components/WakatimeWidget";
+import GithubStatsWidget from "@/components/GithubStatsWidget";
+import { useLanguage } from "@/utils/languageSwitcher";
 
+const WIDGET_TITLES = {
+    en: { waka: "WakaTime Stats", github: "GitHub Stats" },
+    pt: { waka: "Estatísticas do WakaTime", github: "Estatísticas do GitHub" },
+} as const;
 
 export default function Profile() {
     const profile: ProfileEntity = useProfile();
-    const TECHS_LABELS = {
-        languages: "Languages",
-        frameworks: "Frameworks",
-        databases: "Databases",
-        tools: "Tools & Cloud",
-        concepts: "Concepts",
-    };
-    const { title: techsTitle, ...techsGroups } = profile["techs"];
+    const language = useLanguage() as "en" | "pt";
+    const widgetTitles = WIDGET_TITLES[language] ?? WIDGET_TITLES.en;
+    const { title: techsTitle, labels: techsLabels, ...techsGroups } = profile["techs"];
 
     return (
         <>
@@ -57,7 +57,7 @@ export default function Profile() {
                         <div className="profile-techs__groups">
                             {Object.entries(techsGroups).map(([key, items]) => {
                                 if (!items?.length) return null;
-                                const label = TECHS_LABELS[key.toLowerCase()] ?? key;
+                                const label = techsLabels[key as keyof typeof techsLabels] ?? key;
 
                                 return (
                                     <div key={key} className="profile-techs__group">
@@ -78,6 +78,24 @@ export default function Profile() {
                             <SkillsGlobe skills={globeSkills} />
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section className="profile-sections profile-bottom" aria-label="coding activity">
+                <div className="profile-default__card profile-bottom__card">
+                    <h2 className="profile-bottom__title">
+                        <Activity size={14} aria-hidden="true" className="icon-about" />
+                        {widgetTitles.waka}
+                    </h2>
+                    <WakatimeStatsWidget />
+                </div>
+
+                <div className="profile-default__card profile-bottom__card">
+                    <h2 className="profile-bottom__title">
+                        <Github size={14} aria-hidden="true" className="icon-about" />
+                        {widgetTitles.github}
+                    </h2>
+                    <GithubStatsWidget />
                 </div>
             </section>
 
@@ -136,8 +154,8 @@ export default function Profile() {
                     </ul>
                 </div>
             </section>
-
-            <section className="profile-sections profile-bottom" aria-label="certifications and languages">
+            
+            {/* <section className="profile-sections profile-bottom" aria-label="certifications and languages">
                 <div className="profile-default__card profile-bottom__card">
                         <SpotifyWidgets />
                 </div>
@@ -145,7 +163,7 @@ export default function Profile() {
                 <div className="profile-default__card profile-bottom__card">
                         <ChessWidgets />
                 </div>
-            </section>
+            </section> */}
         </>
     )
 }
