@@ -2,10 +2,9 @@ import { useEffect, useState } from "react";
 
 const LOCALES = { en: "en-US", pt: "pt-BR" } as const;
 const untilNextMinute = () => 60_000 - (Date.now() % 60_000);
-const TIME_ZONE = "America/Sao_Paulo";
 
 // pt: "14:32"   en: "2:32 PM"
-// Atualiza sozinha, sempre na virada do minuto, usando o horário de Brasília.
+// Usa o fuso horário do dispositivo (sem forçar o fuso do Brasil).
 export function useLocalTime(language: string): string {
     const [now, setNow] = useState(() => new Date());
 
@@ -25,44 +24,8 @@ export function useLocalTime(language: string): string {
     return new Intl.DateTimeFormat(locale, {
         hour: "numeric",
         minute: "2-digit",
-        timeZone: TIME_ZONE,
     }).format(now);
 }
-
-type BrazilTimeParts = {
-    hour: number;
-    minute: number;
-    weekday: string;
-};
-
-function getBrazilTimeParts(now: Date = new Date()): BrazilTimeParts {
-    const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: TIME_ZONE,
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23",
-        weekday: "short",
-    }).formatToParts(now);
-
-    const get = (type: Intl.DateTimeFormatPartTypes) =>
-        parts.find((part) => part.type === type)?.value ?? "";
-
-    return {
-        hour: Number(get("hour")),
-        minute: Number(get("minute")),
-        weekday: get("weekday"),
-    };
-}
-
-const WEEKDAY_TO_INDEX: Record<string, number> = {
-    Sun: 0,
-    Mon: 1,
-    Tue: 2,
-    Wed: 3,
-    Thu: 4,
-    Fri: 5,
-    Sat: 6,
-};
 
 const STATUS = {
     en: {
@@ -91,8 +54,9 @@ const STATUS = {
 
 export function getStatusByLocalTime(language: string, now: Date = new Date()): string {
     const t = STATUS[language as "en" | "pt"] ?? STATUS.en;
-    const { hour, minute, weekday } = getBrazilTimeParts(now);
-    const day = WEEKDAY_TO_INDEX[weekday] ?? 0;
+    const hour = now.getHours();
+    const minute = now.getMinutes();
+    const day = now.getDay();
     const totalMinutes = hour * 60 + minute;
 
     // 23:30 -> 07:30
