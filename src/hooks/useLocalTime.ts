@@ -4,8 +4,8 @@ const LOCALES = { en: "en-US", pt: "pt-BR" } as const;
 const untilNextMinute = () => 60_000 - (Date.now() % 60_000);
 const TIME_ZONE = "America/Sao_Paulo";
 
-//pt: "14:32"   en: "2:32 PM"
-//Atualiza sozinha, sempre na virada do minuto
+// pt: "14:32"   en: "2:32 PM"
+// Atualiza sozinha, sempre na virada do minuto, usando o horário de Brasília.
 export function useLocalTime(language: string): string {
     const [now, setNow] = useState(() => new Date());
 
@@ -29,9 +29,40 @@ export function useLocalTime(language: string): string {
     }).format(now);
 }
 
-export function getBrazilDate(now: Date = new Date()): Date {
-    return new Date(now.toLocaleString("en-US", { timeZone: TIME_ZONE }));
+type BrazilTimeParts = {
+    hour: number;
+    minute: number;
+    weekday: string;
+};
+
+function getBrazilTimeParts(now: Date = new Date()): BrazilTimeParts {
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: TIME_ZONE,
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+        weekday: "short",
+    }).formatToParts(now);
+
+    const get = (type: Intl.DateTimeFormatPartTypes) =>
+        parts.find((part) => part.type === type)?.value ?? "";
+
+    return {
+        hour: Number(get("hour")),
+        minute: Number(get("minute")),
+        weekday: get("weekday"),
+    };
 }
+
+const WEEKDAY_TO_INDEX: Record<string, number> = {
+    Sun: 0,
+    Mon: 1,
+    Tue: 2,
+    Wed: 3,
+    Thu: 4,
+    Fri: 5,
+    Sat: 6,
+};
 
 const STATUS = {
     en: {
@@ -43,7 +74,7 @@ const STATUS = {
         lunch: "Having lunch",
         gym: "Probably at the gym",
         offline: "Off the clock",
-        weekend: "Weekend - Probably avaliable"
+        weekend: "Weekend - probably available",
     },
     pt: {
         asleep: "Provavelmente dormindo",
@@ -54,47 +85,55 @@ const STATUS = {
         lunch: "Almoçando",
         gym: "Provavelmente na academia",
         offline: "Fora do expediente",
-        weekend: "Fim de semana - Possivelmente disponível"
+        weekend: "Fim de semana - possivelmente disponível",
     },
 };
 
 export function getStatusByLocalTime(language: string, now: Date = new Date()): string {
     const t = STATUS[language as "en" | "pt"] ?? STATUS.en;
-    const br = getBrazilDate(now);
+    const { hour, minute, weekday } = getBrazilTimeParts(now);
+    const day = WEEKDAY_TO_INDEX[weekday] ?? 0;
+    const totalMinutes = hour * 60 + minute;
 
-    const minutes = br.getMinutes();
-    const hours = br.getHours();
-    const day = br.getDay();
-
-    if (((hours >= 23) && (minutes > 30)) || ((hours <= 7) && (minutes < 30))) {
+    // 23:30 -> 07:30
+    if (totalMinutes >= 23 * 60 + 30 || totalMinutes < 7 * 60 + 30) {
         return t.asleep;
     }
-    if (day > 0 || day < 6) { //monday to friday
-        if (hours >= 22 && minutes >= 30) {
-            return t.offline;
-        } else if (hours < 8) {
-            return t.morning;
-        } else if (hours === 12 && minutes < 40) {
-            return t.lunch;
-        } else if (hours < 14) {
-            return t.working;
-        }
 
-        if (day === 2) { // if tuesday
-            if (hours >= 17) {
-                return t.studying;
-            }
-        } else {
-            if (hours >= 19) {
-                return t.studying;
-            } else if (hours >= 17) {
-                return t.gym;
-            }
-        }
-        return t.available;
-    } else { //saturday and sunday
+    const isWeekend = day === 0 || day === 6;
+    if (isWeekend) {
         return t.weekend;
     }
 
-    return "";
+    // Monday to Friday
+    if (totalMinutes < 8 * 60) {
+        return t.morning;
+    }
+    if (hour === 12 && minute < 40) {
+        return t.lunch;
+    }
+    if (totalMinutes < 14 * 60) {
+        return t.working;
+    }
+
+    if (totalMinutes >= 22 * 60 + 30) {
+        return t.offline;
+    }
+
+    const isTuesday = day === 2;
+    if (isTuesday) {
+        if (totalMinutes >= 17 * 60) {
+            return t.studying;
+        }
+        return t.available;
+    }
+
+    if (totalMinutes >= 19 * 60) {
+        return t.studying;
+    }
+    if (totalMinutes >= 17 * 60) {
+        return t.gym;
+    }
+
+    return t.available;
 }
