@@ -24,13 +24,7 @@
     max-width: 100%;
     height: auto;
     max-height: 17.5rem;
-}
-
-.wakatime-title {
-    display: flex;
-    align-items: center;
-    margin-bottom: 0.5rem;
-    margin-top: 0;
-    font-size: 1.125rem;
-    letter-spacing: -0.01em;
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--foreground) 25%, transparent);
+    background: var(--background);
 }

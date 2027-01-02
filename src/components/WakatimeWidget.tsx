@@ -1,26 +1,23 @@
 import { useIsDark } from "@/hooks/useIsDark";
 import { useLanguage } from "@/utils/languageSwitcher";
 import "./WakatimeWidget.css";
-import { LanguagesIcon } from "lucide-react";
-
-const UID = import.meta.env.VITE_SPOTIFY_UID;
 
 type Mode = "dark" | "light";
 
-const RECENT_THEME: Record<Mode, string> = { dark: "theme=dark", light: "" };
-const RECENT_BG: Record<Mode, string> = { dark: "", light: "" };
-
-const ALT = {
-    en: "Wakatime stats since 08/31/2026",
-    pt: "Status wakatime desde 31/08/2026",
+const THEME: Record<Mode, string> = {
+    dark: "theme=dark",
+    light: "theme=default&bg_color=ffffff",
 };
 
-const buildUrl = (mode: Mode) => ({
-    url:
-        `https://helio-github-stats.vercel.app/api/wakatime?username=0567bae2-693c-44f5-a00a-95bfad691d49&custom_title=WakaTime+Stats&line_height=25&layout=compact&display_format=time&disable_animations=false&langs_count=20&${RECENT_THEME[mode]}${RECENT_BG[mode]}`
-});
+const ALT = {
+    en: "WakaTime stats since 08/31/2026",
+    pt: "Estatísticas do WakaTime desde 31/08/2026",
+};
 
-const URL: Record<Mode, ReturnType<typeof buildUrl>> = {
+const buildUrl = (mode: Mode) =>
+    `https://helio-github-stats.vercel.app/api/wakatime?username=0567bae2-693c-44f5-a00a-95bfad691d49&custom_title=WakaTime+Stats&line_height=25&layout=compact&display_format=time&disable_animations=false&langs_count=20&${THEME[mode]}`;
+
+const URL: Record<Mode, string> = {
     dark: buildUrl("dark"),
     light: buildUrl("light"),
 };
@@ -40,10 +37,7 @@ export default function WakatimeWidgets() {
                     data-active={mode === active}
                     aria-hidden={mode !== active}
                 >
-                    <h2 className="wakatime-title">
-                        {alt}
-                    </h2>
-                    <img className="wakatime__widget" src={URL[mode].url} alt={alt} referrerPolicy="no-referrer" />
+                    <img className="wakatime__widget" src={URL[mode]} alt={alt} referrerPolicy="no-referrer" />
                 </div>
             ))}
         </div>

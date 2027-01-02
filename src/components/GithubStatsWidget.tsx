@@ -23,9 +23,9 @@ const TEXT: Record<Language, { stats: string; streak: string; title: string }> =
     },
 };
 
-const THEME: Record<Mode, { card: string; text: string }> = {
-    dark: { card: "dark", text: "ffffff" },
-    light: { card: "default", text: "1f2937" },
+const THEME: Record<Mode, { card: string; text: string; bg: string; border: string }> = {
+    dark: { card: "dark", text: "ffffff", bg: "0d1117", border: "e4e2e2" },
+    light: { card: "default", text: "1f2937", bg: "ffffff", border: "d0d7de" },
 };
 
 const buildUrls = (mode: Mode, language: Language) => {
@@ -34,11 +34,11 @@ const buildUrls = (mode: Mode, language: Language) => {
 
     return {
         stats:
-            `https://helio-github-stats.vercel.app/api?username=T0RR35&custom_title=${TEXT[language].title}&theme=${theme.card}&title_color=fb8c00&text_color=${theme.text}` +
-            `&icon_color=fb8c00&ring_color=fb8c00&border_color=e4e2e2&hide_border=false&locale=${locale.stats}&border_radius=4.5&card_width=466&hide_title=false` +
+            `https://helio-github-stats.vercel.app/api?username=T0RR35&custom_title=${TEXT[language].title}&theme=${theme.card}&title_color=fb8c00&text_color=${theme.text}&bg_color=${theme.bg}&` +
+            `&icon_color=fb8c00&ring_color=fb8c00&border_color=${theme.border}&hide_border=false&locale=${locale.stats}&border_radius=4.5&card_width=466&hide_title=false` +
             `&hide_rank=false&rank_icon=default&show_icons=true&include_all_commits=false&line_height=25&text_bold=true&disable_animations=false&number_format=short`,
         streak:
-            `https://streak-stats.demolab.com?user=T0RR35&theme=${theme.card}&locale=${locale.streak}&date_format=j%20M%5B%20Y%5D&v=2`,
+            `https://streak-stats.demolab.com?user=T0RR35&theme=${theme.card}&background=${theme.bg}&border=${theme.border}&locale=${locale.streak}&date_format=j%20M%5B%20Y%5D&hide_border=false&v=2`,
     };
 };
 
@@ -61,8 +61,8 @@ export default function GithubWidget() {
                     data-active={mode === active}
                     aria-hidden={mode !== active}
                 >
-                    <img className="github__widget" src={urls[mode].stats} alt={text.stats} referrerPolicy="no-referrer"/>
-                    <img className="github__widget" src={urls[mode].streak} alt={text.streak} referrerPolicy="no-referrer"/>
+                    <img className="github__widget" src={urls[mode].stats} alt={text.stats} referrerPolicy="no-referrer" />
+                    <img className="github__widget" src={urls[mode].streak} alt={text.streak} referrerPolicy="no-referrer" />
                 </div>
             ))}
         </div>
