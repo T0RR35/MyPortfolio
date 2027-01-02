@@ -6,7 +6,7 @@ type Mode = "dark" | "light";
 
 const THEME: Record<Mode, string> = {
     dark: "theme=dark",
-    light: "theme=default&bg_color=ffffff",
+    light: "theme=default&bg_color=f6ecda&border_color=e2d2b3",
 };
 
 const ALT = {

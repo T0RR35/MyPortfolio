@@ -26,5 +26,5 @@
     max-height: 17.5rem;
     border-radius: 0.75rem;
     border: 1px solid color-mix(in srgb, var(--foreground) 25%, transparent);
-    background: var(--background);
+    background: transparent;
 }

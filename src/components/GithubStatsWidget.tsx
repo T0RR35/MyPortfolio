@@ -25,7 +25,7 @@ const TEXT: Record<Language, { stats: string; streak: string; title: string }> =
 
 const THEME: Record<Mode, { card: string; text: string; bg: string; border: string }> = {
     dark: { card: "dark", text: "ffffff", bg: "0d1117", border: "e4e2e2" },
-    light: { card: "default", text: "1f2937", bg: "ffffff", border: "d0d7de" },
+    light: { card: "default", text: "1f2937", bg: "f6ecda", border: "e2d2b3" },
 };
 
 const buildUrls = (mode: Mode, language: Language) => {
