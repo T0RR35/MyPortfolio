@@ -25,7 +25,7 @@ const profileLinks = [{
 ]
 
 const english_profile : ProfileEntity = {
-    subtitle: "Blockchain Software Developer",
+    subtitle: "Backend Software Engineer",
     location: "Belo Horizonte, MG, Brazil",
     stats: [
         { value: "4+", label: "Years coding" },
@@ -86,7 +86,7 @@ const english_profile : ProfileEntity = {
 };
 
 const portuguese_profile : ProfileEntity = {
-    subtitle: "Desenvolvedor Blockchain",
+    subtitle: "Engenheiro de Software Backend",
     location: "Belo Horizonte, MG, Brasil",
     stats: [
         { value: "4+", label: "Anos programando" },
