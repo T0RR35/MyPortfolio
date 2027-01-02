@@ -25,7 +25,7 @@ const profileLinks = [{
 ]
 
 const english_profile : ProfileEntity = {
-    subtitle: "Backend Software Engineer",
+    subtitle: "Blockchain Software Developer",
     location: "Belo Horizonte, MG, Brazil",
     stats: [
         { value: "4+", label: "Years coding" },
@@ -35,22 +35,22 @@ const english_profile : ProfileEntity = {
     ],
     about: {
         title: "About",
-        text: "I'm a Software Engineering student focused on backend development and software architecture. I enjoy building practical solutions, working with APIs and databases, and continuously learning new technologies and better ways to build software.",
+        text: "I'm Rafael Torres, a 19-year-old Software Engineering student at PUC Minas based in Belo Horizonte, Brazil. I've been programming since I was 15, exploring new technologies and building software solutions. I currently contribute to Rede Blockchain Brasil (RBB) at Prodemge as a Blockchain Software Development Intern, working with Solidity, Hyperledger Besu, and Docker. Previously, I worked as a Full-Stack Developer Intern at the Belo Horizonte City Council (CMBH), building web applications with Django and Docker.",
     },
     techs: {
-        title: "Technical DNA — Skill matrix",
+        title: "Technical DNA",
         labels: {
             languages: "Languages",
             frameworks: "Frameworks",
             databases: "Databases",
-            tools: "Tools & Cloud",
+            tools: "Tools & DevOps",
             concepts: "Concepts",
         },
-        languages: ["TypeScript", "Python", "Java", "Javascript", "C++", "C"],
-        frameworks: ["Django", "Spring Boot", "React"],
-        databases: ["PostgreSQL", "MongoDB", "MySQL"],
-        tools: ["Docker"],
-        concepts: ["API", "ORM", "Blockchain"],
+        languages: ["TypeScript", "JavaScript", "Python", "Java", "Solidity", "C++", "C"],
+        frameworks: ["React", "Node.js", "Django", "Spring Boot"],
+        databases: ["PostgreSQL", "MySQL", "MongoDB"],
+        tools: ["Docker", "Git", "GitLab", "MetaMask"],
+        concepts: ["Blockchain", "API", "ORM"],
     },
     education: {
         title: "Education",
@@ -86,7 +86,7 @@ const english_profile : ProfileEntity = {
 };
 
 const portuguese_profile : ProfileEntity = {
-    subtitle: "Engenheiro de Software Backend",
+    subtitle: "Desenvolvedor Blockchain",
     location: "Belo Horizonte, MG, Brasil",
     stats: [
         { value: "4+", label: "Anos programando" },
@@ -96,22 +96,22 @@ const portuguese_profile : ProfileEntity = {
     ],
     about: {
         title: "Sobre",
-        text: "Sou estudante de Engenharia de Software com foco em desenvolvimento backend e arquitetura de software. Gosto de construir soluções práticas, trabalhar com APIs e bancos de dados e estar sempre aprendendo novas tecnologias e melhores formas de desenvolver software.",
+        text: "Sou Rafael Torres, estudante de Engenharia de Software na PUC Minas, tenho 19 anos e moro em Belo Horizonte. Programo desde os 15 anos, sempre explorando novas tecnologias e construindo soluções de software. Atualmente contribuo com a Rede Blockchain Brasil (RBB) na Prodemge como estagiário em Desenvolvimento de Software Blockchain, trabalhando com Solidity, Hyperledger Besu e Docker. Antes disso, atuei como estagiário Desenvolvedor Full-Stack na Câmara Municipal de Belo Horizonte (CMBH), desenvolvendo aplicações web com Django e Docker.",
     },
     techs: {
-        title: "DNA Técnico — Matriz de habilidades",
+        title: "DNA Técnico",
         labels: {
             languages: "Linguagens",
             frameworks: "Frameworks",
             databases: "Bancos de dados",
-            tools: "Ferramentas & Cloud",
+            tools: "Ferramentas & DevOps",
             concepts: "Conceitos",
         },
-        languages: ["TypeScript", "Python", "Java", "Javascript", "C++", "C"],
-        frameworks: ["Django", "Spring Boot", "React"],
-        databases: ["PostgreSQL", "MongoDB", "MySQL"],
-        tools: ["Docker"],
-        concepts: ["API", "ORM", "Blockchain"],
+        languages: ["TypeScript", "JavaScript", "Python", "Java", "Solidity", "C++", "C"],
+        frameworks: ["React", "Node.js", "Django", "Spring Boot"],
+        databases: ["PostgreSQL", "MySQL", "MongoDB"],
+        tools: ["Docker", "Git", "GitLab", "MetaMask"],
+        concepts: ["Blockchain", "API", "ORM"],
     },
     education: {
         title: "Formação",
@@ -134,7 +134,7 @@ const portuguese_profile : ProfileEntity = {
         title: "Certificações",
         items: [
             { title: "Implementando Banco de Dados", issuer: "Bradesco", year: 2024 },
-            { title: "Modelagem de Dados", issuer: "CNCF", year: 2024 },
+            { title: "Modelagem de Dados", issuer: "Bradesco", year: 2024 },
         ],
     },
     languages: {
