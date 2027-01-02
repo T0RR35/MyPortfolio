@@ -2,9 +2,49 @@ import { useEffect, useState } from "react";
 
 const LOCALES = { en: "en-US", pt: "pt-BR" } as const;
 const untilNextMinute = () => 60_000 - (Date.now() % 60_000);
+// Fuso de Belo Horizonte / Brasília (UTC-3), independente do fuso do dispositivo.
+const BH_TIME_ZONE = "America/Sao_Paulo";
+
+const BH_PARTS_FORMATTER = new Intl.DateTimeFormat("en-US", {
+    timeZone: BH_TIME_ZONE,
+    hour: "2-digit",
+    minute: "2-digit",
+    weekday: "short",
+    hourCycle: "h23",
+});
+
+type BrazilTimeParts = {
+    hour: number;
+    minute: number;
+    weekday: number; // 0 = domingo ... 6 = sábado, no fuso de BH
+};
+
+const WEEKDAY_TO_INDEX: Record<string, number> = {
+    Sun: 0,
+    Mon: 1,
+    Tue: 2,
+    Wed: 3,
+    Thu: 4,
+    Fri: 5,
+    Sat: 6,
+};
+
+function getBrazilTimeParts(now: Date): BrazilTimeParts {
+    const values: Record<string, string> = {};
+
+    for (const part of BH_PARTS_FORMATTER.formatToParts(now)) {
+        values[part.type] = part.value;
+    }
+
+    return {
+        hour: Number(values.hour),
+        minute: Number(values.minute),
+        weekday: WEEKDAY_TO_INDEX[values.weekday] ?? 0,
+    };
+}
 
 // pt: "14:32"   en: "2:32 PM"
-// Usa o fuso horário do dispositivo (sem forçar o fuso do Brasil).
+// Sempre em Belo Horizonte, mesmo que o Mac esteja em outro fuso horário.
 export function useLocalTime(language: string): string {
     const [now, setNow] = useState(() => new Date());
 
@@ -24,6 +64,7 @@ export function useLocalTime(language: string): string {
     return new Intl.DateTimeFormat(locale, {
         hour: "numeric",
         minute: "2-digit",
+        timeZone: BH_TIME_ZONE,
     }).format(now);
 }
 
@@ -54,22 +95,20 @@ const STATUS = {
 
 export function getStatusByLocalTime(language: string, now: Date = new Date()): string {
     const t = STATUS[language as "en" | "pt"] ?? STATUS.en;
-    const hour = now.getHours();
-    const minute = now.getMinutes();
-    const day = now.getDay();
+    const { hour, minute, weekday } = getBrazilTimeParts(now);
     const totalMinutes = hour * 60 + minute;
 
-    // 23:30 -> 07:30
+    // 23:30 -> 07:30 (horário de BH)
     if (totalMinutes >= 23 * 60 + 30 || totalMinutes < 7 * 60 + 30) {
         return t.asleep;
     }
 
-    const isWeekend = day === 0 || day === 6;
+    const isWeekend = weekday === 0 || weekday === 6;
     if (isWeekend) {
         return t.weekend;
     }
 
-    // Monday to Friday
+    // Segunda a sexta (horário de BH)
     if (totalMinutes < 8 * 60) {
         return t.morning;
     }
@@ -84,7 +123,7 @@ export function getStatusByLocalTime(language: string, now: Date = new Date()): 
         return t.offline;
     }
 
-    const isTuesday = day === 2;
+    const isTuesday = weekday === 2;
     if (isTuesday) {
         if (totalMinutes >= 17 * 60) {
             return t.studying;
